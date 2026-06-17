@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إستبيان تحديث بيانات طلاب الكلية | كلية ستارز</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0fdfa; /* Light teal/blue background */
+        }
+        /* Custom styles for loading spinner */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #0d9488;
+            width: 20px;
+            height: 20px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-teal-700 text-white shadow-md py-6 mb-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold mb-2">كلية ستارز للعلوم الطبية والتقنية</h1>
+            <h2 class="text-lg md:text-xl font-semibold opacity-90" dir="ltr">Stars College for Medical Science & Technology</h2>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4">
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 border-t-4 border-teal-600">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-teal-800">إستبيان تحديث بيانات طلاب الكلية</h2>
+                <p class="text-gray-500 mt-2">نرجو تعبئة البيانات بدقة لتحديث سجلاتكم الأكاديمية.</p>
+            </div>
+
+            <!-- The Form -->
+            <form id="studentForm" class="space-y-8">
+                
+                <!-- Section 1: البيانات الشخصية -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                    <h3 class="text-lg font-bold text-teal-700 mb-4 border-b pb-2">البيانات الأساسية</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="col-span-1 md:col-span-2">
+                            <label class="block text-sm font-semibold mb-2" for="name">الاسم باللغة العربية (رباعي) <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الرباعي هنا" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2" for="studentId">الرقم الجامعي <span class="text-red-500">*</span></label>
+                            <input type="text" id="studentId" name="studentId" required placeholder="رقمك الجامعي" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2" for="phone">رقم الهاتف المستخدم حالياً <span class="text-red-500">*</span></label>
+                            <input type="tel" id="phone" name="phone" required placeholder="مثال: 0912345678" dir="ltr" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition text-right">
+                        </div>
+                        
+                        <div class="col-span-1 md:col-span-2">
+                            <label class="block text-sm font-semibold mb-2" for="address">عنوانك الحالي (الولاية) <span class="text-red-500">*</span></label>
+                            <select id="address" name="address" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition bg-white">
+                                <option value="" disabled selected>اختر الولاية...</option>
+                                <option value="ولاية الخرطوم">ولاية الخرطوم</option>
+                                <option value="ولاية النيل الأبيض">ولاية النيل الأبيض</option>
+                                <option value="ولاية النيل الأزرق">ولاية النيل الأزرق</option>
+                                <option value="ولاية الجزيرة">ولاية الجزيرة</option>
+                                <option value="ولاية الشمالية">ولاية الشمالية</option>
+                                <option value="ولاية نهر النيل">ولاية نهر النيل</option>
+                                <option value="ولاية القضارف">ولاية القضارف</option>
+                                <option value="ولاية كسلا">ولاية كسلا</option>
+                                <option value="ولاية البحر الأحمر">ولاية البحر الأحمر</option>
+                                <option value="ولاية شمال كردفان">ولاية شمال كردفان</option>
+                                <option value="ولاية جنوب كردفان">ولاية جنوب كردفان</option>
+                                <option value="ولاية غرب كردفان">ولاية غرب كردفان</option>
+                                <option value="ولاية شمال دارفور">ولاية شمال دارفور</option>
+                                <option value="ولاية جنوب دارفور">ولاية جنوب دارفور</option>
+                                <option value="ولاية شرق دارفور">ولاية شرق دارفور</option>
+                                <option value="ولاية غرب دارفور">ولاية غرب دارفور</option>
+                                <option value="ولاية وسط دارفور">ولاية وسط دارفور</option>
+                                <option value="ولاية سنار">ولاية سنار</option>
+                                <option value="خارج السودان">خارج السودان</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: البيانات الأكاديمية -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                    <h3 class="text-lg font-bold text-teal-700 mb-4 border-b pb-2">البيانات الأكاديمية</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="col-span-1 md:col-span-2">
+                            <label class="block text-sm font-semibold mb-2" for="program">البرنامج الذي تدرس فيه <span class="text-red-500">*</span></label>
+                            <select id="program" name="program" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition bg-white">
+                                <option value="" disabled selected>اختر البرنامج...</option>
+                                <option value="بكالوريوس الطب والجراحة">بكالوريوس الطب والجراحة</option>
+                                <option value="بكالوريوس علوم المختبرات الطبية">بكالوريوس علوم المختبرات الطبية</option>
+                                <option value="بكالوريوس علوم التمريض">بكالوريوس علوم التمريض</option>
+                                <option value="بكالوريوس تقانة المعلومات">بكالوريوس تقانة المعلومات</option>
+                                <option value="بكالوريوس العلوم الإدارية">بكالوريوس العلوم الإدارية</option>
+                                <option value="بكالوريوس الإعلام">بكالوريوس الإعلام</option>
+                                <option value="بكالوريوس اللغة الإنجليزية">بكالوريوس اللغة الإنجليزية</option>
+                                <option value="بكالوريوس السياحة والفندقة">بكالوريوس السياحة والفندقة</option>
+                                <option value="دبلوم المحاسبة">دبلوم المحاسبة</option>
+                                <option value="دبلوم الإعلام والوسائط المتعددة">دبلوم الإعلام والوسائط المتعددة</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2" for="specialization">التخصص الذي تدرس فيه <span class="text-red-500">*</span></label>
+                            <select id="specialization" name="specialization" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition bg-white">
+                                <option value="" disabled selected>اختر التخصص...</option>
+                                <option value="الطب والجراحة">الطب والجراحة</option>
+                                <option value="مختبرات طبية - عام">مختبرات طبية - عام</option>
+                                <option value="التمريض">التمريض</option>
+                                <option value="تقانة المعلومات">تقانة المعلومات</option>
+                                <option value="علوم إدارية – بنوك وتمويل">علوم إدارية – بنوك وتمويل</option>
+                                <option value="علوم إدارية – محاسبة وتمويل">علوم إدارية – محاسبة وتمويل</option>
+                                <option value="علوم إدارية – إدارة أعمال">علوم إدارية – إدارة أعمال</option>
+                                <option value="علوم إدارية – تسويق">علوم إدارية – تسويق</option>
+                                <option value="محاسبة">محاسبة</option>
+                                <option value="إعلام ووسائط متعددة">إعلام ووسائط متعددة</option>
+                                <option value="لغة إنجليزية">لغة إنجليزية</option>
+                                <option value="سياحة وفندقة">سياحة وفندقة</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2" for="semester">الفصل الدراسي الحالي <span class="text-red-500">*</span></label>
+                            <select id="semester" name="semester" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition bg-white">
+                                <option value="" disabled selected>اختر الفصل...</option>
+                                <option value="الأول">الأول</option>
+                                <option value="الثاني">الثاني</option>
+                                <option value="الثالث">الثالث</option>
+                                <option value="الرابع">الرابع</option>
+                                <option value="الخامس">الخامس</option>
+                                <option value="السادس">السادس</option>
+                                <option value="السابع">السابع</option>
+                                <option value="الثامن">الثامن</option>
+                                <option value="التاسع">التاسع</option>
+                                <option value="العاشر">العاشر</option>
+                            </select>
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2 mt-2">
+                            <label class="block text-sm font-semibold mb-3">الوضع الأكاديمي الحالي <span class="text-red-500">*</span></label>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="inline-flex items-center cursor-pointer bg-white px-4 py-2 border rounded-lg hover:bg-gray-50">
+                                    <input type="radio" name="academicStatus" value="منتظم" required class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">منتظم</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer bg-white px-4 py-2 border rounded-lg hover:bg-gray-50">
+                                    <input type="radio" name="academicStatus" value="مجمد" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">مجمد</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer bg-white px-4 py-2 border rounded-lg hover:bg-gray-50">
+                                    <input type="radio" name="academicStatus" value="محول" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">محول</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer bg-white px-4 py-2 border rounded-lg hover:bg-gray-50">
+                                    <input type="radio" name="academicStatus" value="مستقيل" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">مستقيل</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: تقييم المنصة والأنظمة -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                    <h3 class="text-lg font-bold text-teal-700 mb-4 border-b pb-2">تقييم الأنظمة الإلكترونية</h3>
+                    <div class="space-y-6">
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">هل تواجه أية مشاكل فنية في الوصول للمنصة الإلكترونية للكلية؟ <span class="text-red-500">*</span></label>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="platformIssues" value="نعم" required class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">نعم</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="platformIssues" value="لا" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">لا</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="platformIssues" value="أحياناً" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">أحياناً</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-200">
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">ما هو رأيك بكل شفافية في المنصة الإلكترونية الحالية؟ <span class="text-red-500">*</span></label>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="platformRating" value="ممتازة" required class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">ممتازة</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="platformRating" value="جيدة" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">جيدة</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="platformRating" value="مقبولة" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">مقبولة</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="platformRating" value="سيئة" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">سيئة</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-200">
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">هل تمكنت من الوصول للمواد المختلفة للمقررات الخاصة بك على المنصة؟ <span class="text-red-500">*</span></label>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="materialAccess" value="نعم" required class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">نعم</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="materialAccess" value="لا" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">لا</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="materialAccess" value="إلى حدٍ ما" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">إلى حدٍ ما</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-200">
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">ما هي تجربتك مع الأنظمة الإلكترونية الأخرى (نظام التسجيل والتحصيل الإلكتروني)؟ <span class="text-red-500">*</span></label>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="otherSystemsRating" value="ممتازة" required class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">ممتازة</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="otherSystemsRating" value="جيدة" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">جيدة</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="otherSystemsRating" value="مقبولة" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">مقبولة</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="otherSystemsRating" value="سيئة" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                                    <span class="mr-2">سيئة</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Submit Button & Messages -->
+                <div class="pt-4">
+                    <button type="submit" id="submitBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition duration-200 transform hover:-translate-y-1 text-lg flex justify-center items-center">
+                        <span id="btnText">إرسال البيانات</span>
+                        <div id="loadingSpinner" class="loader hidden"></div>
+                    </button>
+                </div>
+
+                <!-- Alert Messages -->
+                <div id="successMessage" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mt-4 text-center">
+                    <strong class="font-bold">شكراً لك!</strong>
+                    <span class="block sm:inline"> تم إرسال بياناتك بنجاح.</span>
+                </div>
+                <div id="errorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-4 text-center">
+                    <strong class="font-bold">عذراً!</strong>
+                    <span class="block sm:inline"> حدث خطأ أثناء إرسال البيانات، يرجى المحاولة لاحقاً.</span>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // ضع الرابط الخاص بـ Google Apps Script هنا بعد إنشائه
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyK24dR_BmrC-gbknpJc5NfL-NUcPm9WQMzYqxXTNhyBUMPFn0e7nmLHGO45ZpRBIbv4g/exec';
+
+        const form = document.getElementById('studentForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            if(GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE') {
+                alert('تنبيه للمطور: يرجى وضع رابط Google Apps Script الخاص بك في كود الجافاسكربت لكي يعمل الإرسال.');
+                return;
+            }
+
+            // إظهار حالة التحميل
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            btnText.textContent = 'جاري الإرسال... ';
+            loadingSpinner.classList.remove('hidden');
+            successMessage.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+
+            // تجميع البيانات
+            const formData = new FormData(form);
+
+            // إرسال البيانات إلى Google Sheet
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                // نجاح الإرسال
+                successMessage.classList.remove('hidden');
+                form.reset();
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                errorMessage.classList.remove('hidden');
+            })
+            .finally(() => {
+                // إعادة الزر لحالته الطبيعية
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                btnText.textContent = 'إرسال البيانات';
+                loadingSpinner.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
